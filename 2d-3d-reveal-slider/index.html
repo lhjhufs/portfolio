@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2D ↔ 3D 드래그 슬라이더 데모</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="top-header">
+    <span class="logo">2D ↔ 3D Reveal</span>
+    <span class="hint">가운데 선을 좌우로 드래그해 보세요</span>
+  </header>
+
+  <main class="page">
+    <div class="compare-stage" id="stage">
+
+      <!-- 뒤쪽 레이어: 3D 버전 (항상 전체가 깔려 있음) -->
+      <div class="layer layer-3d">
+        <img class="char char-spitz" src="assets/spitz-3d.png" alt="스피츠 3D" />
+        <img class="char char-panda" src="assets/panda-3d.png" alt="판다 3D" />
+        <img class="char char-sheep" src="assets/sheep-3d.png" alt="양 3D" />
+        <span class="side-label label-right">3D</span>
+      </div>
+
+      <!-- 앞쪽 레이어: 2D 버전. 폭(width)을 좁혀서 왼쪽 부분만 보여줍니다. -->
+      <div class="layer-2d-clip" id="clip2d">
+        <div class="layer layer-2d" id="stage2d">
+          <img class="char char-spitz" src="assets/spitz-2d.png" alt="스피츠 2D" />
+          <img class="char char-panda" src="assets/panda-2d.png" alt="판다 2D" />
+          <img class="char char-sheep" src="assets/sheep-2d.png" alt="양 2D" />
+          <span class="side-label label-left">2D</span>
+        </div>
+      </div>
+
+      <!-- 드래그 가능한 가운데 핸들 -->
+      <div class="handle" id="handle">
+        <div class="handle-line"></div>
+        <div class="handle-grip">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M6 4L2 9L6 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 4L16 9L12 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+:root {
+  --ink: #2b2420;
+  --muted: #6b7280;
+  --bg: #f4f4f5;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  height: 100%;
+}
+
+.top-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  font-size: 14px;
+  z-index: 20;
+}
+.top-header .logo {
+  font-weight: 700;
+}
+.top-header .hint {
+  color: var(--muted);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* ---------- 비교 스테이지 ---------- */
+.compare-stage {
+  position: relative;
+  width: 900px;
+  max-width: 100%;
+  height: 520px;
+  background: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+  cursor: ew-resize;
+  /* 드래그 중 텍스트/이미지가 선택되지 않도록 */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* 2D 레이어를 담는 클리핑 컨테이너: width만큼만 보여줍니다. */
+.layer-2d-clip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 50%; /* JS가 드래그에 따라 갱신합니다 */
+  overflow: hidden;
+  z-index: 2;
+  background: #fbfbfc;
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* 안쪽 2D 레이어는 스테이지 전체 폭을 그대로 유지해, 클리핑 폭이 줄어도
+   캐릭터 위치가 3D 레이어와 정확히 일치합니다. */
+.layer-2d {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* 실제 폭은 JS가 스테이지 크기에 맞춰 inline style로 지정합니다.
+     (클리핑 컨테이너가 좁아져도 캐릭터 위치가 어긋나지 않도록) */
+  height: 100%;
+}
+
+.char {
+  position: absolute;
+  bottom: 10%;
+  height: 52%;
+  width: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 20px 24px rgba(0, 0, 0, 0.12));
+}
+.char-spitz {
+  left: 23%;
+  transform: translateX(-50%);
+}
+.char-panda {
+  left: 50%;
+  height: 58%;
+  transform: translateX(-50%);
+}
+.char-sheep {
+  left: 77%;
+  transform: translateX(-50%);
+}
+
+.side-label {
+  position: absolute;
+  top: 24px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.8);
+  padding: 5px 12px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.label-left {
+  left: 24px;
+}
+.label-right {
+  right: 24px;
+}
+
+/* ---------- 드래그 핸들 ---------- */
+.handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%; /* JS가 드래그에 따라 갱신합니다 */
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.handle-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+.handle-grip {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 640px) {
+  .compare-stage {
+    height: 420px;
+  }
+  .char-panda {
+    height: 46%;
+  }
+  .char-spitz,
+  .char-sheep {
+    height: 42%;
+  }
+}
