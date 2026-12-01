@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>스크롤 캐릭터 등장 데모</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="top-header">
+    <span class="logo">Scroll Demo</span>
+    <span class="hint">↓ 아래로 스크롤 해보세요</span>
+  </header>
+
+  <!-- 스크롤 스크러빙(scroll-scrubbing) 스테이지 -->
+  <div class="stage-wrapper" id="stageWrapper" style="--count: 3;">
+    <div class="stage" id="stage">
+
+      <!-- 진행 상태 인디케이터 (좌측 점) -->
+      <ul class="progress-dots" id="progressDots">
+        <li data-index="0" class="active"></li>
+        <li data-index="1"></li>
+        <li data-index="2"></li>
+      </ul>
+
+      <!-- 캐릭터 레이어들 -->
+      <div class="char-layer" data-index="0">
+        <img src="assets/spitz.png" alt="귀여운 3D 스피츠 마스코트" />
+        <div class="char-caption">
+          <span class="char-eyebrow">01 · Spitz</span>
+          <h2>폭신폭신 스피츠</h2>
+          <p>하얗고 둥근 털 뭉치, 반짝이는 눈망울이 매력 포인트</p>
+        </div>
+      </div>
+
+      <div class="char-layer" data-index="1">
+        <img src="assets/panda.png" alt="둥글둥글한 푸바오 판다 마스코트" />
+        <div class="char-caption">
+          <span class="char-eyebrow">02 · Panda</span>
+          <h2>둥글둥글 푸바오</h2>
+          <p>통통한 몸매와 순한 미소로 사랑받는 판다 친구</p>
+        </div>
+      </div>
+
+      <div class="char-layer" data-index="2">
+        <img src="assets/sheep.png" alt="포근한 3D 양 마스코트" />
+        <div class="char-caption">
+          <span class="char-eyebrow">03 · Sheep</span>
+          <h2>포근포근 양이</h2>
+          <p>뭉게구름 같은 털과 순둥한 표정이 돋보이는 양 캐릭터</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js?v=15"></script>
+</body>
+</html>

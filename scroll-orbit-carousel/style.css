@@ -1,0 +1,135 @@
+:root {
+  --ink: #2b2420;
+  --accent: #6b7280;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  background: #f4f4f5;
+  /* 주의: overflow-x를 여기서 hidden으로 두면 브라우저가 overflow-y를 auto로
+     승격시켜 하위 position:sticky가 깨지므로 설정하지 않습니다. */
+}
+
+/* ---------- 상단 헤더 ---------- */
+.top-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  font-size: 14px;
+  mix-blend-mode: difference;
+  color: #fff;
+  pointer-events: none;
+}
+.top-header .logo {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.top-header .hint {
+  opacity: 0.8;
+}
+
+/* ---------- 스크롤 스크러빙 스테이지 ---------- */
+.stage-wrapper {
+  position: relative;
+  height: calc((var(--count) + 1) * 100vh);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.1s linear;
+}
+
+.char-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 24px;
+  will-change: transform, opacity;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.char-layer img {
+  max-height: 46vh;
+  width: auto;
+  /* 원본 이미지 자체의 털 색이 살짝 따뜻한(크림/주황) 톤이라, 채도를 낮추고
+     살짝 밝혀서 주황빛이 덜 도는 중성적인 흰색에 가깝게 보정합니다. */
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.18)) saturate(0.55)
+    brightness(1.06);
+  /* 이미지가 이미 투명 배경(PNG alpha)이라 블렌드 모드는 필요 없습니다. */
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.char-caption {
+  text-align: center;
+}
+.char-eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.char-caption h2 {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 3.4vw, 34px);
+}
+.char-caption p {
+  margin: 0;
+  font-size: clamp(13px, 1.6vw, 16px);
+  opacity: 0.7;
+}
+
+/* 좌측 진행 인디케이터 */
+.progress-dots {
+  position: absolute;
+  left: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 5;
+}
+.progress-dots li {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(43, 36, 32, 0.25);
+  transition: all 0.3s ease;
+}
+.progress-dots li.active {
+  width: 10px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--accent);
+}
