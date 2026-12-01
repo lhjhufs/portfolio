@@ -1,0 +1,104 @@
+:root {
+  --ink: #2b2420;
+  --muted: #6b7280;
+  --bg: #f4f4f5;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.top-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  font-size: 14px;
+  z-index: 20;
+}
+.top-header .logo {
+  font-weight: 700;
+}
+.top-header .hint {
+  color: var(--muted);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 110px 24px 60px;
+}
+
+/* ---------- 다이어리 보드 ---------- */
+.board {
+  position: relative;
+  width: 900px;
+  max-width: 92vw;
+  aspect-ratio: 3 / 2;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.14);
+  background: #fff;
+}
+
+.board-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ---------- 스티커 ---------- */
+.sticker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 170px;
+  touch-action: none; /* 드래그 중 페이지 스크롤/핀치 방지 */
+  cursor: grab;
+  will-change: transform;
+  /* 손을 떼었을 때만 살짝 통통 튀며 제자리를 잡도록(드래그 중엔 꺼짐) */
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(var(--s, 1));
+}
+.sticker.dragging {
+  transition: none;
+  cursor: grabbing;
+}
+
+.sticker img {
+  width: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.16));
+  transition: filter 0.25s ease;
+}
+.sticker.dragging img {
+  filter: drop-shadow(0 20px 22px rgba(0, 0, 0, 0.26));
+}
+
+@media (max-width: 640px) {
+  .sticker {
+    width: 120px;
+  }
+}
