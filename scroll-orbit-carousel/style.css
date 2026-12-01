@@ -75,11 +75,8 @@ html, body {
 .char-layer img {
   max-height: 46vh;
   width: auto;
-  /* 원본 이미지 자체의 털 색이 살짝 따뜻한(크림/주황) 톤이라, 채도를 낮추고
-     살짝 밝혀서 주황빛이 덜 도는 중성적인 흰색에 가깝게 보정합니다. */
-  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.18)) saturate(0.55)
-    brightness(1.06);
-  /* 이미지가 이미 투명 배경(PNG alpha)이라 블렌드 모드는 필요 없습니다. */
+  /* 캐릭터 이미지가 이제 순백색 버전으로 교체되어 색 보정이 더 필요 없습니다. */
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.18));
   user-select: none;
   -webkit-user-drag: none;
 }
