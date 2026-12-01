@@ -1,0 +1,127 @@
+:root {
+  --ink: #2b2420;
+  --muted: #5b6b5f;
+  --bg: #f4f4f5;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.top-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  font-size: 14px;
+  z-index: 20;
+}
+.top-header .logo {
+  font-weight: 700;
+}
+.top-header .hint {
+  color: var(--muted);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 110px 24px 60px;
+}
+
+/* ---------- 숲 장면 ---------- */
+.scene {
+  position: relative;
+  width: 1000px;
+  max-width: 92vw;
+  aspect-ratio: 16 / 9;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.14);
+  /* 배경 이미지의 투명한 하늘 부분이 자연스러운 하늘색으로 보이도록 */
+  background: linear-gradient(180deg, #cfeaf7 0%, #e9f6ea 55%, #eef7ec 100%);
+  cursor: pointer;
+  user-select: none;
+}
+
+.scene-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ---------- 캐릭터 ---------- */
+.char {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 110px;
+  pointer-events: none;
+  will-change: transform;
+  /* 말랑하게 튕기며 도착하는 "쫀득한" 느낌의 이징 */
+  transition: transform 0.85s cubic-bezier(0.34, 1.7, 0.5, 1);
+  /* translate로 목표 지점(발 위치)까지 이동한 뒤, 같은 박스의 하단 중앙이
+     그 지점에 오도록 보정합니다. */
+  transform: translate(var(--x, 50%), var(--y, 50%)) translate(-50%, -100%);
+  z-index: 5;
+}
+
+.char img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  /* 캐릭터 발밑을 기준으로 커지고 작아지게 해서(원근감), 위치가 어긋나지
+     않도록 합니다. */
+  transform-origin: bottom center;
+  transform: scale(var(--s, 1));
+  transition: transform 0.85s cubic-bezier(0.34, 1.7, 0.5, 1);
+  filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.22));
+}
+
+/* 페이지가 막 로드되어 처음 자리를 잡을 때는 날아오듯 보이지 않도록
+   트랜지션을 잠깐 꺼둡니다. */
+.char.instant,
+.char.instant img {
+  transition: none !important;
+}
+
+/* 이동 중에는 말랑하게 통통 튀는 듯한 모션을 더합니다. */
+.char.walking img {
+  animation: hop 0.3s ease-in-out infinite;
+}
+@keyframes hop {
+  0%, 100% { translate: 0 0; scale: 1 1; }
+  40% { translate: 0 -11%; scale: 0.94 1.08; }
+  70% { translate: 0 0; scale: 1.1 0.9; }
+}
+
+/* 도착한 순간, 젤리처럼 짜부라졌다가 다시 튕겨 돌아오는 효과 */
+.char.landed img {
+  animation: squash 0.42s cubic-bezier(0.34, 1.8, 0.64, 1);
+}
+@keyframes squash {
+  0% { scale: 1 1; }
+  30% { scale: 1.22 0.8; }
+  60% { scale: 0.9 1.14; }
+  100% { scale: 1 1; }
+}

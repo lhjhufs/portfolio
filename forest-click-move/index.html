@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>숲속 클릭 이동 데모</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="top-header">
+    <span class="logo">Forest Click-to-Move</span>
+    <span class="hint">숲속 어디든 클릭하면 캐릭터들이 그 자리로 모여요</span>
+  </header>
+
+  <main class="page">
+    <div class="scene" id="scene">
+      <img class="scene-bg" src="assets/forest-bg.png" alt="숲속 오두막과 굽이진 오솔길" />
+
+      <div class="char" id="c-panda" data-order="0">
+        <img src="assets/panda-3d.png" alt="판다" />
+      </div>
+      <div class="char" id="c-spitz" data-order="1">
+        <img src="assets/spitz-3d.png" alt="스피츠" />
+      </div>
+      <div class="char" id="c-sheep" data-order="2">
+        <img src="assets/sheep-3d.png" alt="양" />
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
